@@ -1,0 +1,36 @@
+<nav class="navbar">
+  <div class="container nav-content">
+    <a routerLink="/" class="logo">My Store</a>
+
+    <button class="menu-btn" (click)="navOpen = !navOpen">☰</button>
+
+    <div class="nav-links" [class.open]="navOpen">
+      <ul>
+        <li><a routerLink="home" routerLinkActive="active">Home</a></li>
+        @for(category of categories;track category._id){
+          <li><a [routerLink]="'/category/' + category.slug" routerLinkActive="active">{{category.name}}</a></li>
+        }
+        <li><a routerLink="products-list" routerLinkActive="active">All Products</a></li>
+      </ul>
+
+      <ul>
+        <li><a routerLink="cart" routerLinkActive="active">🛒 Cart</a></li>
+        @if(name == ''){
+          <li><a routerLink="login" routerLinkActive="active">Login</a></li>
+          <li><a routerLink="signup" class="btn btn-sm">Signup</a></li>
+        }@else{
+          <li class="user-menu">
+            <a role="button" (click)="menuOpen = !menuOpen">Hi, {{name}} ▾</a>
+            @if(menuOpen){
+              <div class="dropdown" (click)="menuOpen = false">
+                <a routerLink="my-profile">My Profile</a>
+                <a routerLink="my-orders">My Orders</a>
+                <a role="button" class="logout" (click)="logout()">Logout</a>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

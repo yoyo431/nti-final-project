@@ -1,0 +1,23 @@
+<footer class="footer">
+  <div class="container footer-content">
+    <div>
+      <h3>My Store</h3>
+      <p>Clothes for Men, Women and Kids.</p>
+    </div>
+    <div>
+      <h4>Links</h4>
+      <a routerLink="/faq">FAQs</a>
+      <a routerLink="/contact-us">Contact Us</a>
+      @for(page of pages;track page._id){
+        <a [routerLink]="'/page/' + page.slug">{{page.title}}</a>
+      }
+    </div>
+    <div>
+      <h4>Follow Us</h4>
+      @for(link of socialLinks;track link._id){
+        <a [href]="link.url" target="_blank" class="social">{{link.name}}</a>
+      }
+    </div>
+  </div>
+  <p class="copy">© 2026 My Store</p>
+</footer>

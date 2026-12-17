@@ -1,0 +1,34 @@
+<div class="top-bar">
+    <h1 class="page-title">Products</h1>
+    <a routerLink="add" class="btn">+ Add Product</a>
+</div>
+<table class="table">
+    <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Season</th><th>Available</th><th>Sections</th><th></th></tr></thead>
+    <tbody>
+    @for(product of products;track product._id){
+        <tr>
+            <td>
+                @if(product.imgURL){
+                    <img [src]="staticURL + product.imgURL" class="thumb" alt="">
+                }@else {
+                    <div class="img-placeholder thumb">{{product.name.charAt(0)}}</div>
+                }
+            </td>
+            <td>{{product.name}}</td>
+            <td>{{product.category?.name}} / {{product.subcategory?.name}}</td>
+            <td>{{product.price}}</td>
+            <td [class.text-danger]="product.stock <= 3">{{product.stock}}</td>
+            <td>{{product.season}}</td>
+            <td>{{product.isAvailable ? 'Yes' : 'No'}}</td>
+            <td>
+                @if(product.isNewArrival){ <span class="badge badge-blue">New Arrival</span> }
+                @if(product.isBestSeller){ <span class="badge badge-yellow">Best Seller</span> }
+            </td>
+            <td class="actions">
+                <a [routerLink]="'edit/' + product._id" class="btn btn-outline btn-sm">Edit</a>
+                <button class="btn btn-danger btn-sm" (click)="deleteProduct(product._id)">Delete</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

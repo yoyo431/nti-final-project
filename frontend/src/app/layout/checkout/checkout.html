@@ -1,0 +1,44 @@
+<div class="container">
+<h1 class="page-title">Checkout</h1>
+
+<div class="checkout-layout">
+<div>
+@if(user){
+    <div class="card">
+    <h3>Shipping Address</h3>
+    @for(address of user.addresses;track address._id){
+        <label class="address" [class.selected]="address._id == addressId">
+            <input type="radio" name="address" [value]="address._id" [checked]="address._id == addressId" (change)="addressId = address._id">
+            <span>
+                <b>{{address.title}}</b>
+                @if(address.isDefault){ <span class="badge">Default</span> }
+                <br>{{address.city}}, {{address.street}} {{address.details}}
+            </span>
+        </label>
+    }@empty {
+        <p class="text-muted">You don't have addresses yet.</p>
+    }
+    <a routerLink="/my-profile" class="btn btn-outline btn-sm">+ Add new address</a>
+
+    <p>Phone: <b>{{user.phone}}</b></p>
+    </div>
+}
+</div>
+
+<div>
+@if(cart){
+    <div class="card">
+    <h3>Order Summary</h3>
+    @for(item of cart.items;track item.product._id){
+        <div class="row">
+            <span>{{item.product.name}} × {{item.qty}}</span>
+            <span>{{item.currentPrice * item.qty}} EGP</span>
+        </div>
+    }
+    <div class="row total"><span>Total</span><b>{{cart.total}} EGP</b></div>
+    <button class="btn btn-success btn-block" [disabled]="!addressId || cart.items.length == 0" (click)="placeOrder()">Place Order</button>
+    </div>
+}
+</div>
+</div>
+</div>

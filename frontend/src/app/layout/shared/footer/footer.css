@@ -1,0 +1,41 @@
+.footer{
+    background-color: #1f1f1f;
+    color: #aaa;
+    padding: 40px 0 16px;
+}
+
+.footer-content{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+h3, h4{
+    color: #fff;
+}
+
+a{
+    display: block;
+    color: #ccc;
+    margin-bottom: 6px;
+}
+
+a:hover{
+    color: #fff;
+}
+
+.social{
+    display: inline-block;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-right: 6px;
+    text-transform: capitalize;
+}
+
+.copy{
+    text-align: center;
+    border-top: 1px solid #333;
+    margin: 24px 0 0;
+    padding-top: 16px;
+}

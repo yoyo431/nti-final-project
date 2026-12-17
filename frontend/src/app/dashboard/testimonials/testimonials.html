@@ -1,0 +1,28 @@
+<h1 class="page-title">Testimonials</h1>
+<select class="form-control filter" #statusFilter (change)="getTestimonials(statusFilter.value)">
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Rejected">Rejected</option>
+    <option value="">All</option>
+</select>
+<table class="table">
+    <thead><tr><th>Name</th><th>Product</th><th>Rank</th><th>Message</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    @for(testimonial of testimonials;track testimonial._id){
+        <tr>
+            <td>{{testimonial.name}}</td>
+            <td>{{testimonial.product?.name || 'Store'}}</td>
+            <td class="stars">{{testimonial.rank}}/5</td>
+            <td>{{testimonial.message}}</td>
+            <td><span class="badge" [class.badge-yellow]="testimonial.status == 'Pending'" [class.badge-green]="testimonial.status == 'Accepted'" [class.badge-red]="testimonial.status == 'Rejected'">{{testimonial.status}}</span></td>
+            <td class="actions">
+                <button class="btn btn-success btn-sm" (click)="changeStatus(testimonial._id, 'Accepted')">Accept</button>
+                <button class="btn btn-warning btn-sm" (click)="changeStatus(testimonial._id, 'Rejected')">Reject</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteTestimonial(testimonial._id)">Delete</button>
+            </td>
+        </tr>
+    }@empty {
+        <tr><td colspan="6" class="text-muted">No testimonials</td></tr>
+    }
+    </tbody>
+</table>

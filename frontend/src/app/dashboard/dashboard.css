@@ -1,0 +1,8 @@
+.dashboard{
+    display: flex;
+}
+.content{
+    flex: 1;
+    padding: 24px 30px;
+    min-width: 0;
+}

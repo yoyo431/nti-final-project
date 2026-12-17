@@ -1,0 +1,46 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+const authRoute = require('./routes/auth-route');
+const userRoute = require('./routes/user-route');
+const categoryRoute = require('./routes/category-route');
+const subcategoryRoute = require('./routes/subcategory-route');
+const productRoute = require('./routes/product-route');
+const cartRoute = require('./routes/cart-route');
+const orderRoute = require('./routes/order-route');
+const reportRoute = require('./routes/report-route');
+const testimonialRoute = require('./routes/testimonial-route');
+const messageRoute = require('./routes/message-route');
+const faqRoute = require('./routes/faq-route');
+const pageRoute = require('./routes/page-route');
+const socialLinkRoute = require('./routes/social-link-route');
+const dashboardRoute = require('./routes/dashboard-route');
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/files', express.static('uploads'));
+const apiURL = '/api/v1';
+app.use(apiURL + '/auth', authRoute);
+app.use(apiURL + '/user', userRoute);
+app.use(apiURL + '/category', categoryRoute);
+app.use(apiURL + '/subcategory', subcategoryRoute);
+app.use(apiURL + '/product', productRoute);
+app.use(apiURL + '/cart', cartRoute);
+app.use(apiURL + '/order', orderRoute);
+app.use(apiURL + '/report', reportRoute);
+app.use(apiURL + '/testimonial', testimonialRoute);
+app.use(apiURL + '/message', messageRoute);
+app.use(apiURL + '/faq', faqRoute);
+app.use(apiURL + '/page', pageRoute);
+app.use(apiURL + '/social-link', socialLinkRoute);
+app.use(apiURL + '/dashboard', dashboardRoute);
+app.use((req, res) => {
+    res.status(404).json({ message: 'route not found', data: null });
+});
+const port = process.env.PORT || 3000;
+connectDB().then(() => {
+    app.listen(port, () => {
+        console.log(`server running on http://localhost:${port}`);
+    });
+});

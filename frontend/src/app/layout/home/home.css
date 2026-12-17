@@ -1,0 +1,64 @@
+.hero{
+    background: linear-gradient(120deg, #1f1f1f, #555);
+    color: #fff;
+    border-radius: 16px;
+    padding: 60px 40px;
+    margin-bottom: 30px;
+}
+
+.hero h1{
+    font-size: 40px;
+}
+
+.hero p{
+    font-size: 18px;
+    color: #ddd;
+}
+
+.hero-btn{
+    background-color: #fff;
+    color: #222;
+    border-color: #fff;
+    margin-top: 10px;
+}
+
+.categories{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.category-card{
+    background-color: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    text-align: center;
+    color: #222;
+    transition: transform .2s;
+}
+
+.category-card:hover{
+    transform: translateY(-4px);
+    text-decoration: none;
+}
+
+.category-card img, .category-card .img-placeholder{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.category-card h3{
+    margin: 14px 0;
+}
+
+.testimonials{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.message{
+    font-style: italic;
+}

@@ -1,0 +1,18 @@
+<h1 class="page-title">FAQs</h1>
+<form #faqForm = "ngForm" (ngSubmit)="onSubmit(faqForm)" class="card faq-form">
+    <input type="text" name="question" ngModel required class="form-control" placeholder="question" />
+    <textarea name="answer" ngModel rows="3" class="form-control" placeholder="answer"></textarea>
+    <div class="actions">
+        <button type="submit" class="btn">{{editId ? 'Update' : 'Add'}}</button>
+        @if(editId){ <button type="button" class="btn btn-outline" (click)="cancelEdit(faqForm)">Cancel</button> }
+    </div>
+</form>
+@for(faq of faqs;track faq._id){
+    <div class="card item">
+        <div><b>{{faq.question}}</b><br><span class="text-muted">{{faq.answer}}</span></div>
+        <div class="actions">
+            <button class="btn btn-outline btn-sm" (click)="startEdit(faq, faqForm)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="deleteFaq(faq._id)">Delete</button>
+        </div>
+    </div>
+}

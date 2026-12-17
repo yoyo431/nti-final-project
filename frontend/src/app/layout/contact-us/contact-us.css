@@ -1,0 +1,19 @@
+.contact-box{
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+}
+
+.contact-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.full{
+    grid-column: 1 / -1;
+}
+
+.contact-form .btn{
+    justify-self: start;
+}

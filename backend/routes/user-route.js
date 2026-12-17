@@ -1,0 +1,15 @@
+const express = require('express');
+const { verifyToken, isAdmin } = require('../middlewares/auth-middleware');
+const {getAllUsers, getUserById, changeRole, deleteUser,getMyProfile, updateMyProfile,addAddress, updateAddress, setDefaultAddress, deleteAddress} = require('../controllers/user-controller');
+const router = express.Router();
+router.get('/me', verifyToken, getMyProfile);
+router.put('/me', verifyToken, updateMyProfile);
+router.post('/me/address', verifyToken, addAddress);
+router.put('/me/address/:addressId', verifyToken, updateAddress);
+router.patch('/me/address/:addressId/default', verifyToken, setDefaultAddress);
+router.delete('/me/address/:addressId', verifyToken, deleteAddress);
+router.get('/', verifyToken, isAdmin, getAllUsers);
+router.get('/:id', verifyToken, isAdmin, getUserById);
+router.patch('/:id/role', verifyToken, isAdmin, changeRole);
+router.delete('/:id', verifyToken, isAdmin, deleteUser);
+module.exports = router;

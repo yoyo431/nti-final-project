@@ -1,0 +1,12 @@
+.product-form{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    max-width: 800px;
+}
+.full{
+    grid-column: 1 / -1;
+}
+.full .btn{
+    margin-right: 8px;
+}

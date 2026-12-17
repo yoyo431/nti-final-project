@@ -1,0 +1,57 @@
+<div class="container">
+<h1 class="page-title">Shopping Cart</h1>
+
+@if(cart){
+    @if(cart.hasPriceChanges){
+        <div class="alert alert-warning">⚠ Some prices have changed since you added them to the cart. You will pay the current price.</div>
+    }
+
+    @if(cart.items.length == 0){
+        <div class="card empty-box">
+            <h3>Your cart is empty</h3>
+            <a routerLink="/products-list" class="btn">Start Shopping</a>
+        </div>
+    }@else {
+    <div class="cart-layout">
+        <div class="card items">
+            @for(item of cart.items;track item.product._id){
+                <div class="item">
+                    @if(item.product.imgURL){
+                        <img [src]="staticURL + item.product.imgURL" alt="">
+                    }@else {
+                        <div class="img-placeholder thumb">{{item.product.name.charAt(0)}}</div>
+                    }
+                    <div class="item-info">
+                        <a [routerLink]="'/products-list/' + item.product.slug" class="name">{{item.product.name}}</a>
+                        <div>
+                            @if(item.isPriceChanged){
+                                <del class="text-muted">{{item.oldPrice}}</del>
+                                <span class="text-danger"> {{item.currentPrice}} EGP</span>
+                                <span class="badge badge-yellow">Price changed</span>
+                            }@else {
+                                {{item.currentPrice}} EGP
+                            }
+                        </div>
+                        @if(item.product.isOutOfStock){
+                            <small class="text-danger">Out of Stock</small>
+                        }@else if(item.product.stockLeft){
+                            <small class="text-warning">Only {{item.product.stockLeft}} left</small>
+                        }
+                    </div>
+                    <input type="number" min="1" [value]="item.qty" #qtyInput (change)="updateQty(item.product._id, qtyInput.value)" class="form-control qty">
+                    <b class="total">{{item.currentPrice * item.qty}} EGP</b>
+                    <button class="btn btn-danger btn-sm" (click)="removeItem(item.product._id)">✕</button>
+                </div>
+            }
+        </div>
+        <div class="card summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Total</span><b>{{cart.total}} EGP</b>
+            </div>
+            <button class="btn btn-block" (click)="checkout()">Checkout</button>
+        </div>
+    </div>
+    }
+}
+</div>

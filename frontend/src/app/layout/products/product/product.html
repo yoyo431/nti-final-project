@@ -1,0 +1,24 @@
+<div class="product-card">
+    @if(myProduct.isNewArrival){
+        <span class="new-badge">New</span>
+    }
+    <a [routerLink]="'/products-list/' + myProduct.slug">
+        @if(myProduct.imgURL){
+            <img [src]="staticURL + myProduct.imgURL" alt="">
+        }@else {
+            <div class="img-placeholder">{{myProduct.name.charAt(0)}}</div>
+        }
+    </a>
+    <div class="info">
+        <h4>{{myProduct.name}}</h4>
+        <p class="price">{{myProduct.price}} EGP</p>
+
+        @if(myProduct.isOutOfStock){
+            <p class="text-danger">Out of Stock</p>
+        }@else if(myProduct.stockLeft){
+            <p class="text-warning">Only {{myProduct.stockLeft}} left</p>
+        }
+
+        <a [routerLink]="'/products-list/' + myProduct.slug" class="btn btn-outline btn-sm btn-block">View Details</a>
+    </div>
+</div>

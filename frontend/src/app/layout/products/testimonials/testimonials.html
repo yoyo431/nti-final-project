@@ -1,0 +1,35 @@
+<div class="card">
+<h3>Reviews</h3>
+
+@for(testimonial of testimonials;track testimonial._id){
+    <div class="review">
+        <div class="review-head">
+            <b>{{testimonial.name}}</b>
+            <span class="stars">{{stars(testimonial.rank)}}</span>
+        </div>
+        <p class="text-muted">{{testimonial.message}}</p>
+    </div>
+}@empty {
+    <p class="text-muted">No reviews yet</p>
+}
+
+@if(isLogedIn){
+<form #reviewForm = "ngForm" (ngSubmit)="onSubmit(reviewForm)" class="review-form">
+    <h4>Write a review</h4>
+    <select name="rank" ngModel="5" class="form-control rank">
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★☆</option>
+        <option value="3">★★★☆☆</option>
+        <option value="2">★★☆☆☆</option>
+        <option value="1">★☆☆☆☆</option>
+    </select>
+    <textarea name="message" ngModel required class="form-control" rows="3" placeholder="Tell us about the product"></textarea>
+    <button type="submit" class="btn" [disabled]="reviewForm.invalid">Send Review</button>
+    @if(sent){
+        <div class="alert alert-info">Thank you! Your review will appear after admin approval.</div>
+    }
+</form>
+}@else {
+    <p><a routerLink="/login">Login</a> to write a review.</p>
+}
+</div>

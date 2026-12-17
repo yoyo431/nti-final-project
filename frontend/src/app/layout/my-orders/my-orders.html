@@ -1,0 +1,27 @@
+<div class="container">
+<h1 class="page-title">My Orders</h1>
+
+@for(order of orders;track order._id){
+    <div class="card order">
+        <div class="order-head">
+            <span class="text-muted">{{order.createdAt.substring(0,10)}}</span>
+            <span class="badge" [class.badge-yellow]="order.status == 'Pending'" [class.badge-green]="order.status == 'Delivered'" [class.badge-blue]="order.status == 'Preparing' || order.status == 'Shipped'" [class.badge-red]="order.status != 'Pending' && order.status != 'Delivered' && order.status != 'Preparing' && order.status != 'Shipped'">{{order.status}}</span>
+        </div>
+        @for(item of order.items;track item.product){
+            <div class="row"><span>{{item.name}} × {{item.qty}}</span><span>{{item.price * item.qty}} EGP</span></div>
+        }
+        <p class="text-muted">📍 {{order.address}}<br>📞 {{order.phone}}</p>
+        <div class="order-foot">
+            <h3>Total: {{order.total}} EGP</h3>
+            @if(order.status == 'Pending'){
+                <button class="btn btn-danger btn-sm" (click)="cancelOrder(order._id)">Cancel Order</button>
+            }
+        </div>
+    </div>
+}@empty {
+    <div class="card empty-box">
+        <h3>You don't have orders yet</h3>
+        <a routerLink="/products-list" class="btn">Start Shopping</a>
+    </div>
+}
+</div>

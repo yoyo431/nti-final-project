@@ -1,0 +1,32 @@
+.breadcrumb{
+    color: #777;
+    margin: 0;
+}
+
+.page-title{
+    margin-top: 8px;
+}
+
+.filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.pill{
+    padding: 6px 16px;
+    border: 1px solid #222;
+    border-radius: 20px;
+    color: #222;
+}
+
+.pill:hover{
+    text-decoration: none;
+    background-color: #eee;
+}
+
+.pill.active{
+    background-color: #222;
+    color: #fff;
+}

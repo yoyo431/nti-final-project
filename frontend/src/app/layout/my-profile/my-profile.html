@@ -1,0 +1,55 @@
+<div class="container">
+<h1 class="page-title">My Profile</h1>
+
+@if(user){
+<div class="profile-layout">
+<div class="card">
+    <h3>Account Info</h3>
+    <p class="text-muted">{{user.email}}</p>
+    <form #profileForm = "ngForm" (ngSubmit)="updateProfile(profileForm)">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" [ngModel]="user.name" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" [ngModel]="user.phone" class="form-control" />
+        </div>
+        <button type="submit" class="btn">Save</button>
+        @if(saved){ <span class="text-success"> Saved ✓</span> }
+    </form>
+</div>
+
+<div class="card">
+    <h3>My Addresses</h3>
+    @for(address of user.addresses;track address._id){
+        <div class="address">
+            <span>
+                <b>{{address.title}}</b>
+                @if(address.isDefault){ <span class="badge">Default</span> }
+                <br><small>{{address.city}}, {{address.street}} {{address.details}}</small>
+            </span>
+            <span class="actions">
+                @if(!address.isDefault){
+                    <button class="btn btn-outline btn-sm" (click)="setDefault(address._id)">Make Default</button>
+                }
+                <button class="btn btn-danger btn-sm" (click)="deleteAddress(address._id)">Delete</button>
+            </span>
+        </div>
+    }@empty {
+        <p class="text-muted">No addresses yet</p>
+    }
+
+    <h4>Add Address</h4>
+    <form #addressForm = "ngForm" (ngSubmit)="addAddress(addressForm)" class="address-form">
+        <input type="text" name="title" ngModel class="form-control" placeholder="Home / Work" />
+        <input type="text" name="city" ngModel required class="form-control" placeholder="City" />
+        <input type="text" name="street" ngModel required class="form-control" placeholder="Street" />
+        <input type="text" name="details" ngModel class="form-control" placeholder="Building, floor..." />
+        <label class="checkbox"><input type="checkbox" name="isDefault" ngModel /> Default address</label>
+        <button type="submit" class="btn btn-success" [disabled]="addressForm.invalid">Add Address</button>
+    </form>
+</div>
+</div>
+}
+</div>

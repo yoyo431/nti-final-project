@@ -1,0 +1,25 @@
+<h1 class="page-title">Sales Report</h1>
+<form #reportForm = "ngForm" (ngSubmit)="onSubmit(reportForm)" class="card inline-form">
+    <label>From</label>
+    <input type="date" name="from" ngModel required class="form-control" />
+    <label>To</label>
+    <input type="date" name="to" ngModel required class="form-control" />
+    <button type="submit" class="btn" [disabled]="reportForm.invalid">Show</button>
+</form>
+@if(report){
+<div class="stats">
+    <div class="card stat"><h2>{{report.totalSales}} EGP</h2>Total Sales</div>
+    <div class="card stat"><h2>{{report.ordersCount}}</h2>Orders</div>
+    <div class="card stat"><h2>{{report.totalItems}}</h2>Items Sold</div>
+</div>
+<table class="table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+    @for(product of report.products;track product.product){
+        <tr><td>{{product.name}}</td><td>{{product.qty}}</td><td>{{product.total}} EGP</td></tr>
+    }@empty {
+        <tr><td colspan="3" class="text-muted">No sales in this period</td></tr>
+    }
+    </tbody>
+</table>
+}

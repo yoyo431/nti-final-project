@@ -1,0 +1,11 @@
+.stats{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.stat{
+    text-align: center;
+}
+.stat h2{
+    margin-bottom: 4px;
+}

@@ -1,0 +1,22 @@
+<h1 class="page-title">Pages</h1>
+<div class="tabs">
+@for(page of pages;track page._id){
+    <button class="tab" [class.active]="selectedPage?.slug == page.slug" (click)="selectPage(page.slug)">{{page.title}}</button>
+}
+</div>
+@if(selectedPage){
+<form #pageForm = "ngForm" (ngSubmit)="onSubmit(pageForm)" class="card">
+    <div class="form-group">
+        <label>Title</label>
+        <input type="text" name="title" [ngModel]="selectedPage.title" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Content (HTML)</label>
+        <textarea name="content" [ngModel]="selectedPage.content" rows="14" class="form-control"></textarea>
+    </div>
+    <button type="submit" class="btn">Save</button>
+    @if(saved){ <span class="text-success"> Saved ✓</span> }
+</form>
+}@else {
+    <p class="text-muted">Choose a page to edit</p>
+}

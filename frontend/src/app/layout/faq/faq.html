@@ -1,0 +1,17 @@
+<div class="container faq-page">
+<h1 class="page-title">Frequently Asked Questions</h1>
+
+@for(faq of faqs;track faq._id; let i = $index){
+    <div class="faq-item">
+        <button class="question" (click)="toggle(i)">
+            {{faq.question}}
+            <span>{{openedIndex == i ? '−' : '+'}}</span>
+        </button>
+        @if(openedIndex == i){
+            <div class="answer">{{faq.answer}}</div>
+        }
+    </div>
+}@empty {
+    <p class="text-muted">No questions yet</p>
+}
+</div>

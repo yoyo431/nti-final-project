@@ -1,0 +1,57 @@
+<div class="container">
+@if(myProduct){
+<p class="breadcrumb">
+    <a routerLink="/">Home</a>
+    @if(myProduct.category){
+        / <a [routerLink]="'/category/' + myProduct.category.slug">{{myProduct.category.name}}</a>
+    }
+    @if(myProduct.category && myProduct.subcategory){
+        / <a [routerLink]="'/category/' + myProduct.category.slug + '/' + myProduct.subcategory.slug">{{myProduct.subcategory.name}}</a>
+    }
+    / {{myProduct.name}}
+</p>
+
+<div class="card details">
+    <div class="image">
+        @if(myProduct.imgURL){
+            <img [src]="staticURL + myProduct.imgURL" alt="">
+        }@else {
+            <div class="img-placeholder">{{myProduct.name.charAt(0)}}</div>
+        }
+    </div>
+    <div class="info">
+        <h1>{{myProduct.name}}</h1>
+        <p class="price">{{myProduct.price}} EGP</p>
+        <p class="text-muted">{{myProduct.desc}}</p>
+
+        @if(myProduct.isOutOfStock){
+            <p class="text-danger out">Out of Stock</p>
+        }@else {
+            @if(myProduct.stockLeft){
+                <p class="text-warning">Hurry! Only {{myProduct.stockLeft}} left</p>
+            }@else {
+                <p class="text-success">In Stock</p>
+            }
+            <div class="add-to-cart">
+                <input type="number" min="1" [(ngModel)]="qty" class="form-control qty">
+                <button class="btn" (click)="addToCart()">Add to Cart</button>
+            </div>
+            @if(added){
+                <div class="alert alert-success">Added to cart. <a routerLink="/cart">View Cart</a></div>
+            }
+        }
+    </div>
+</div>
+
+<app-testimonials [productId]="myProduct._id"></app-testimonials>
+}
+
+@if(relatedProducts && relatedProducts.length > 0){
+<h3 class="section-title">Related Products</h3>
+<div class="products-grid">
+@for(product of relatedProducts;track product._id){
+    <app-product [myProduct]="product"></app-product>
+}
+</div>
+}
+</div>

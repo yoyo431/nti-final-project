@@ -1,0 +1,41 @@
+.checkout-layout{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.address{
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.address.selected{
+    border-color: #222;
+    background-color: #fafafa;
+}
+
+.row{
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.total{
+    font-size: 20px;
+    border-bottom: none;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 800px){
+    .checkout-layout{
+        grid-template-columns: 1fr;
+    }
+}

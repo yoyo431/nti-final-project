@@ -1,0 +1,18 @@
+<div class="container">
+<div class="card contact-box">
+<h1>Contact Us</h1>
+<p class="text-muted">Send us a message and we will get back to you.</p>
+
+<form #contactForm = "ngForm" (ngSubmit)="onSubmit(contactForm)" class="contact-form">
+    <input type="text" name="name" ngModel required class="form-control" placeholder="Name" />
+    <input type="email" name="email" ngModel required email class="form-control" placeholder="Email" />
+    <input type="text" name="phone" ngModel class="form-control" placeholder="Phone" />
+    <input type="text" name="subject" ngModel class="form-control" placeholder="Subject" />
+    <textarea name="message" ngModel required class="form-control full" rows="5" placeholder="Your message"></textarea>
+    <button type="submit" class="btn" [disabled]="contactForm.invalid">Send Message</button>
+</form>
+@if(sent){
+    <div class="alert alert-success">Your message has been sent. Thank you!</div>
+}
+</div>
+</div>

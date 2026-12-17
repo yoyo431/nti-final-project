@@ -1,0 +1,29 @@
+<h1 class="page-title">Categories</h1>
+<form #categoryForm = "ngForm" (ngSubmit)="onSubmit(categoryForm)" class="card inline-form">
+    <input type="text" name="name" ngModel required class="form-control" placeholder="category name" />
+    <input type="file" (change)="onFileChange($event)" class="form-control" />
+    <label class="checkbox"><input type="checkbox" name="isShown" [ngModel]="true" /> Shown</label>
+    <button type="submit" class="btn">{{editId ? 'Update' : 'Add'}}</button>
+    @if(editId){ <button type="button" class="btn btn-outline" (click)="cancelEdit(categoryForm)">Cancel</button> }
+</form>
+<table class="table">
+    <thead><tr><th>Image</th><th>Name</th><th>Slug</th><th>Shown</th><th></th></tr></thead>
+    <tbody>
+    @for(category of categories;track category._id){
+        <tr>
+            <td>@if(category.imgURL){<img [src]="staticURL + category.imgURL" class="thumb" alt="">}</td>
+            <td>{{category.name}}</td>
+            <td>{{category.slug}}</td>
+            <td>
+                <button class="btn btn-sm" [class.btn-success]="category.isShown" [class.btn-outline]="!category.isShown" (click)="toggleShown(category)">
+                    {{category.isShown ? 'Shown' : 'Hidden'}}
+                </button>
+            </td>
+            <td class="actions">
+                <button class="btn btn-outline btn-sm" (click)="startEdit(category, categoryForm)">Edit</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteCategory(category._id)">Delete</button>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
