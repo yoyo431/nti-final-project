@@ -70,7 +70,9 @@ this.loginData.next(null);
             if(decoded){
                 this.setLoginData(decoded);
                 if(decoded.role == 'admin'){
-                    this._router.navigate(['/dashboard']);
+                    // the admin panel is its own app now (dashboard folder)
+                    this.logout();
+                    window.location.href = env.dashboardURL + 'login';
                 }else{
                     this._router.navigate(['/'])
                 }

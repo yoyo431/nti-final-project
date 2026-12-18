@@ -9,6 +9,8 @@ import { RouterLink } from '@angular/router';
 import { CategoryService } from '../../core/services/category-service';
 import { ICategory } from '../../core/models/category.model';
 import { env } from '../../../../environment/env';
+import { SettingService } from '../../core/services/setting-service';
+import { ISetting } from '../../core/models/setting.model';
 
 @Component({
   imports: [Product,RouterLink],
@@ -20,12 +22,14 @@ export class Home implements OnInit,OnDestroy{
   private _productService = inject(ProductService);
   private _testimonialService = inject(TestimonialService);
   private _categoryService = inject(CategoryService);
+  private _settingService = inject(SettingService);
   private _cdr = inject(ChangeDetectorRef);
   private subscriptions= new Subscription();
   newArrivals!:IProduct[];
   bestSellers!:IProduct[];
   testimonials!:ITestimonial[];
   categories!:ICategory[];
+  setting!:ISetting;
   staticURL = env.staticURL;
 
   ngOnInit(): void {
@@ -61,10 +65,26 @@ export class Home implements OnInit,OnDestroy{
       error:(err)=> console.log(err)
     })
 
+    const settingSub = this._settingService.getSetting().subscribe({
+      next:(res)=>{
+        this.setting = res.data;
+        this._cdr.detectChanges();
+      },
+      error:(err)=> console.log(err)
+    })
+
+    this.subscriptions.add(settingSub);
     this.subscriptions.add(newArrivalsSub);
     this.subscriptions.add(categoriesSub);
     this.subscriptions.add(bestSellersSub);
     this.subscriptions.add(testimonialsSub);
+  }
+
+  heroBackground(){
+    if(this.setting.heroImgURL){
+      return `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${this.staticURL + this.setting.heroImgURL})`;
+    }
+    return '';
   }
 
   stars(rank:number){

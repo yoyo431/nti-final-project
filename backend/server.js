@@ -16,6 +16,7 @@ const faqRoute = require('./routes/faq-route');
 const pageRoute = require('./routes/page-route');
 const socialLinkRoute = require('./routes/social-link-route');
 const dashboardRoute = require('./routes/dashboard-route');
+const settingRoute = require('./routes/setting-route');
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -35,6 +36,7 @@ app.use(apiURL + '/faq', faqRoute);
 app.use(apiURL + '/page', pageRoute);
 app.use(apiURL + '/social-link', socialLinkRoute);
 app.use(apiURL + '/dashboard', dashboardRoute);
+app.use(apiURL + '/setting', settingRoute);
 app.use((req, res) => {
     res.status(404).json({ message: 'route not found', data: null });
 });

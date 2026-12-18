@@ -95,3 +95,4 @@ npm run dev
 | GET `/faq` ، POST / PUT / DELETE `/faq/:id` 👑 | |
 | GET `/page` ، GET `/page/:slug` ، PUT `/page/:slug` 👑 | slugs: terms / privacy / copyrights |
 | GET `/social-link` ، POST / PUT / DELETE `/social-link/:id` 👑 | |
+| GET `/setting` ، PUT `/setting` 👑 | form-data: siteName, heroTitle, heroText, heroButton, footerText, phone, email, address, heroImg (file) |

@@ -1,5 +1,5 @@
 <aside class="sidebar">
-    <a routerLink="/dashboard" class="logo">My Store Admin</a>
+    <a routerLink="/home" class="logo">My Store Admin</a>
     <nav>
         <a routerLink="home" routerLinkActive="active">📊 Dashboard</a>
         <a routerLink="orders" routerLinkActive="active">📦 Orders</a>
@@ -12,10 +12,11 @@
         <a routerLink="faqs" routerLinkActive="active">❓ FAQs</a>
         <a routerLink="pages" routerLinkActive="active">📄 Pages</a>
         <a routerLink="social-links" routerLinkActive="active">🔗 Social Links</a>
+        <a routerLink="settings" routerLinkActive="active">⚙ Site Settings</a>
         <a routerLink="users-list" routerLinkActive="active">👤 Users</a>
     </nav>
     <div class="bottom">
-        <a routerLink="/">← Back to store</a>
+        <a [href]="storeURL">← Back to store</a>
         <button class="logout" (click)="logout()">Logout</button>
     </div>
 </aside>

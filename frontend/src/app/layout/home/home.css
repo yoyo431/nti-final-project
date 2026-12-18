@@ -1,5 +1,7 @@
 .hero{
     background: linear-gradient(120deg, #1f1f1f, #555);
+    background-size: cover;
+    background-position: center;
     color: #fff;
     border-radius: 16px;
     padding: 60px 40px;
